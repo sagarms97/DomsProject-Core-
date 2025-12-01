@@ -100,8 +100,10 @@ namespace DomsProject.Areas.Admin.Controllers
 
         public IActionResult InwardList()
         {
-            List<InwardMaster> objInwards = _unitOfWork.InwardMaster.GetAll().ToList();
-            return View(objInwards);
+            // List<InwardMaster> objInwards = _unitOfWork.InwardMaster.GetAll().ToList();
+            // return View(objInwards);
+            // because we called api
+            return View();
         }
 
         public IActionResult InwardTracker(string? inwardNo)
@@ -135,7 +137,8 @@ namespace DomsProject.Areas.Admin.Controllers
             ForwardDepartmentVM vm = new ForwardDepartmentVM
             {
                 selectDeptName = selectDept,
-                InwardMasterList = _unitOfWork.InwardMaster.GetAll().ToList(),
+                InwardMasterList = _unitOfWork.InwardMaster.GetAll()
+                .Where(u => u.Forwarded == false).ToList(),
                 DepartmentList = _dropdownService.GetDepartments(),
                 DeptMembersList = new List<SelectListItem>() // empty initially
 
@@ -195,7 +198,7 @@ namespace DomsProject.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult ForwardToDepartment(ForwardDepartmentVM vm)
         {
-           
+
 
             if (ModelState.IsValid)
             {
@@ -204,6 +207,15 @@ namespace DomsProject.Areas.Admin.Controllers
                     vm.ForwardDepartment.ForwardedDate = DateTime.Now;
                     vm.ForwardDepartment.ForwardedBy = "Admin";
                     _unitOfWork.ForwardDepartment.Add(vm.ForwardDepartment);
+
+                    var obj = new InwardMaster
+                    {
+                        InwardID = vm.ForwardDepartment.InwardID,
+                        Forwarded = true
+                    };
+
+                    // _unitOfWork.InwardMaster.UpdateForwardedStatus(vm.ForwardDepartment.InwardID, true);    // This 1st Method
+                    _unitOfWork.InwardMaster.UpdateForwardedStatus(obj, "Forwarded");
                     TempData["success"] = "Added Successfully";
                 }
                 else
@@ -222,6 +234,15 @@ namespace DomsProject.Areas.Admin.Controllers
             return View(vm);
         }
 
+        public IActionResult ForwardedList()
+        {
+            ForwardDepartmentVM vm = new ForwardDepartmentVM()
+            {
+                ForwadrededList = _unitOfWork.ForwardDepartment.GetAll(includeProperties: "DepartmentMaster,DeptMembers").ToList()
+            };
+            return View(vm);
+        }
+
 
 
         #region API Calls
@@ -235,6 +256,16 @@ namespace DomsProject.Areas.Admin.Controllers
                 data = objInwards
             });
         }
+
+        //[HttpGet]
+        //public IActionResult getForwardDataAll()
+        //{
+        //    List<ForwardDepartment> objForwrd = _unitOfWork.ForwardDepartment.GetAll(includeProperties: "DepartmentMaster,DeptMembers").ToList();
+        //    return Json(new
+        //    {
+        //        data = objForwrd
+        //    });
+        //}
 
         [HttpPost]
         public IActionResult Delete(int? id)

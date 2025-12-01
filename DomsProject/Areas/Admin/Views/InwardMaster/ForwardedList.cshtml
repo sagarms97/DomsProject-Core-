@@ -1,0 +1,52 @@
+﻿@model ForwardDepartmentVM
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap">
+            <h4 class="mb-0">Forwarded Document List</h4>
+
+            <a asp-controller="InwardMaster" asp-action="ForwardToDepartment"
+               class="btn btn-light btn-sm mt-2 mt-md-0">
+                <i class="bi bi-plus-lg"></i> Forward New Document
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="tblForwardData" class="table table-bordered table-striped table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>SlNo</th>
+                            <th>InwardNo</th>
+                            <th>Department Name</th>
+                            <th>Member</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int slno = 1;
+                        }
+                        @foreach (var item in Model.ForwadrededList)
+                        {
+                            <tr>
+                                <td>@slno</td>
+                                <td>@item.InwardNo</td>
+                                <td>@item.DepartmentMaster.DepartmentName</td>
+                                <td>@item.DeptMembers.FirstName</td>
+                                <td>@item.Remarks</td>
+                            </tr>
+                            slno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @section Scripts {
+    <script src="~/js/inwarddocument.js"></script>
+} *@
+
+
