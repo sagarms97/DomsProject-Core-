@@ -1,0 +1,146 @@
+﻿@model InwardMasterVM
+
+<div class="container">
+    <form asp-action="InwardTracker" class="row" method="get">
+        <div class="row mt-4">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-header">
+                        <h4 class="text-primary" style="text-align:left">Search By Inward Number</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    @* <input type="text" asp-for="InwardMaster.InwardID" class="form-control" placeholder="Search..." /> *@
+                                    <input type="text" name="inwardNo" value="@Model.SearchInwardNo" required
+                                           class="form-control" placeholder="Enter Inward Number" />
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3  mt-2 mt-md-0">
+                                <button type="submit" class="btn btn-success btn-sm w-100">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (Model.InwardMaster != null)
+{
+    <div class="card p-3 mt-3">
+        <h6><i class="bi bi-folder2-open"></i> Inward Details</h6>
+        <hr />
+
+        <div class="row">
+
+            <div class="col-md-3 text-center">
+                <img src="@Model.InwardMaster.FilePath" class="img-thumbnail" width="180" />
+                <div>Inward Image</div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <strong>Inward No</strong><br />
+                        @Model.InwardMaster.InwardNo
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Inward Date</strong><br />
+                        @Model.InwardMaster.InwardDate.ToString("dd-MMM-yyyy")
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Received From</strong><br />
+                        @Model.InwardMaster.ReceivedFrom
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class="col-md-4">
+                        <strong>Reference No</strong><br />
+                        @Model.InwardMaster.ReferenceNo
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Description</strong><br />
+                        @Model.InwardMaster.Description
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Quantity / Unit</strong><br />
+                        @Model.InwardMaster.Quantity / @Model.InwardMaster.Unit
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class="col-md-4">
+                        <strong>Status</strong><br />
+                        @Model.InwardMaster.Status
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Priority</strong><br />
+                        @{
+                            string? priority = Model.InwardMaster.Priority;
+                            string priorityText = priority == "H" ? "High"
+                            : priority == "M" ? "Medium"
+                            : priority == "L" ? "Low"
+                            : "Unknown";
+                        }
+                        @priorityText
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>Academic Year</strong><br />
+                        @Model.InwardMaster.AcademicYear
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+}
+
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="modal fade" id="errorModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Error</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    @TempData["ErrorMessage"]
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var modal = new bootstrap.Modal(document.getElementById("errorModal"));
+            modal.show();
+        });
+    </script>
+}
+

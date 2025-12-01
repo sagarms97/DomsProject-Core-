@@ -1,0 +1,116 @@
+﻿@model DepartmentMemberVM
+
+<div class="container">
+    <form asp-action="AddMember" method="post" class="row" enctype="multipart/form-data">
+        <input asp-for="DeptMembers.MemberId" hidden />
+        <input asp-for="DeptMembers.PhotoPath" hidden />
+        <div class="card shadow border-0 mt-4">
+            <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0 text-center">@(Model.DeptMembers.MemberId !=0 ? "Update" : "Add New") Department Member</h4>
+            </div>
+            <div class="card-body">
+                <div class="row mt-4">
+                    <div class="col-md-10">
+                        <div class="row">
+                            <div class="col-12 col-md-4">
+                                <label>Department</label>
+                                <select asp-for="DeptMembers.DepartmentID" asp-items="@Model.DepartmentList" class="form-select form-select-sm">
+                                    <option selected disabled>--select--</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>First Name</label>
+                                <input type="text" asp-for="DeptMembers.FirstName" class="form-control form-control-sm" />
+                                <span asp-validation-for="DeptMembers.FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Middle Name</label>
+                                <input type="text" asp-for="DeptMembers.MiddleName" class="form-control form-control-sm" />
+                                <span asp-validation-for="DeptMembers.MiddleName" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Last Name</label>
+                                <input type="text" asp-for="DeptMembers.LastName" class="form-control form-control-sm" />
+                                <span asp-validation-for="DeptMembers.LastName" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Email</label>
+                                <input type="text" asp-for="DeptMembers.Email" class="form-control form-control-sm" />
+                                <span asp-validation-for="DeptMembers.Email" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Phone</label>
+                                <input type="text" asp-for="DeptMembers.Phone" class="form-control form-control-sm" />
+                                <span asp-validation-for="DeptMembers.Phone" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Position</label>
+                                <input type="text" asp-for="DeptMembers.Position" class="form-control form-control-sm" />
+                                <span asp-validation-for="DeptMembers.Position" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Member Type</label>
+                                <select type="text" asp-for="DeptMembers.MemberType" class="form-select form-select-sm">
+                                    <option selected disabled>--select--</option>
+                                    <option value="P">Permanent</option>
+                                    <option value="T">Temporary</option>
+                                </select>
+                                <span asp-validation-for="DeptMembers.MemberType" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Academic Year</label>
+                                <select asp-for="DeptMembers.AcademicYear" asp-items="@Model.YearList" class="form-select form-select-sm">
+                                    <option selected disabled>--select--</option>
+                                </select>
+                                <span asp-validation-for="DeptMembers.AcademicYear" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Date Of Joining</label>
+                                <input type="date" asp-for="DeptMembers.DateOfJoining" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Status</label>
+                                <select type="text" asp-for="DeptMembers.Status" class="form-select form-select-sm">
+                                    <option selected disabled>--select--</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Resigned">Resigned</option>
+                                </select>
+                                <span asp-validation-for="DeptMembers.Status" class="text-danger"></span>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label>Member Photo</label>
+                                <input type="file" name="file" class="form-control form-control-sm" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 ">
+                        <img src="@Model.DeptMembers.PhotoPath" class="img-fluid" width="100%" style="border-radius:5px; border:1px solid #bbb9b9 " />
+                    </div>
+                </div>
+
+                
+            </div>
+            <div class="card-footer bg-light">
+                <div class="row justify-content-center">
+
+                    <div class="col-4 col-md-2">
+                        @if (Model.DeptMembers.MemberId == 0)
+                        {
+                            <button type="submit" class="btn btn-primary btn-sm w-100">Save</button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-primary btn-sm w-100">Update</button>
+                        }
+                    </div>
+
+                    <div class="col-4 col-md-2">
+                        <a asp-action="MemberList" class="btn btn-secondary btn-sm w-100">Back</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>

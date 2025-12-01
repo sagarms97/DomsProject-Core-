@@ -1,0 +1,91 @@
+﻿@model AcademicYearVM
+
+
+<div class="container">
+    <form  asp-action="AddYear" method="post" class="row">
+        <input asp-for="Year.Id" hidden />
+        <div class="card shadow border-0 mt-4">
+            <div class="card-header-pills">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <h4 class="text-black py-2">Add New AcademicYear</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label>Academic Year</label>
+                        <input asp-for="Year.AcademicYear" type="text" class="form-control form-control-sm" />
+                    </div>
+                    <div class="col-md-4">
+                        <br />
+                        @if (Model.Year.Id == 0)
+                        {
+                        <button type="submit" class="btn btn-success form-control form-control-sm">Save</button>
+                        }
+                        else
+                        {
+                        <button type="submit" class="btn btn-success form-control form-control-sm">Update</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="container mt-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">AcademicYear List</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="tblData" class="table table-bordered table-striped table-hover align-middle">
+
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>AcademicYear</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int slno = 1;
+                            }
+                            @foreach (var item in Model.YearList)
+                            {
+                                <tr>
+                                    <td>@slno</td>
+                                    <td>@item.AcademicYear</td>
+                                     <td>
+                                <div class="d-flex">
+                                    <!-- Edit Button -->
+                                    <form asp-action="AddYear" asp-route-id="@item.Id" method="get" class="mx-1">
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="bi bi-pencil-square"></i> Edit
+                                        </button>
+                                    </form>
+
+                                    <!-- Delete Button -->
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="mx-1">
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Are you sure you want to delete this record?')">
+                                            <i class="bi bi-trash-fill"></i>  Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                                </tr>
+                                slno++;  // increment for next row
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>

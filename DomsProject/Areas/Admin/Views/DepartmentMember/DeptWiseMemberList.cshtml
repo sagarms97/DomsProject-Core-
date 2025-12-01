@@ -1,0 +1,135 @@
+﻿@model DepartmentMemberVM
+
+<div class="container">
+    <form asp-action="DeptWiseMemberList" class="row" method="get">
+        <div class="row mt-4">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-header">
+                        <h4 class="text-primary" style="text-align:left">Search By Department</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <select asp-for="selectDeptName"
+                                            asp-items="@Model.DepartmentList"
+                                            class="form-select"
+                                            required>
+                                        <option value="">-- Select Department --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-3  mt-2 mt-md-0">
+                                <button type="submit" class="btn btn-success btn-sm w-100">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+@if (Model.MembersList != null && Model.MembersList.Any())
+{
+    <div class="card p-3 mt-3">
+        <h6><i class="bi bi-folder2-open"></i> Members Details</h6>
+        <hr />
+
+        <div class="row">
+            <div class="table-responsive">
+                <table id="tblData" class="table table-bordered table-striped table-hover ">
+                    <thead>
+                        <tr>
+                            <th>Img</th>
+                            <th>MemberId</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.MembersList)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="text-center mb-2">
+                                        <img src="@Url.Content(item.PhotoPath.Replace("\\", "/"))"
+                                             class="img-thumbnail rounded-circle"
+                                             width="50" height="50"
+                                             style="cursor:pointer"
+                                             onclick="showImage('@Url.Content(item.PhotoPath.Replace("\\", "/"))')" />
+                                    </div>
+                                </td>
+                                <td>@item.MemberId</td>
+                                <td>@item.FirstName</td>
+                                <td>@item.DepartmentMaster.DepartmentName</td>
+                                <td>@item.Position</td>
+                                <td>@item.Email</td>
+                                <td>@item.Status</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <p class="text-muted mt-3">No members found for this department.</p>
+}
+
+<!-- ✅ FIX: Modal moved OUTSIDE the table -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-1 text-center">
+                <img id="previewImg" src="" class="img-fluid rounded" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showImage(path) {
+        document.getElementById("previewImg").src = path;
+        var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+        modal.show();
+    }
+</script>
+
+
+
+
+@*         <div class="col-md-4 mb-3">                      // this is one type of showing members list
+        <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+        <div class="text-center mb-2">
+        <img src="@item.PhotoPath"
+        class="img-thumbnail rounded-circle"
+        width="120" height="120" />
+        <div class="small text-muted mt-1">Member Image</div>
+        </div>
+
+        <div>
+        <strong>ID:</strong> @item.MemberId <br />
+        <strong>Name:</strong> @item.FirstName @item.LastName <br />
+        <strong>Phone:</strong> @item.Phone <br />
+        <strong>Type:</strong> @item.MemberType <br />
+        <strong>Status:</strong> @item.Status
+        </div>
+
+        </div>
+        </div>
+        </div> *@

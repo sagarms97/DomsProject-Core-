@@ -1,0 +1,149 @@
+﻿@model ForwardDepartmentVM
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap">
+            <h4 class="mb-0">Forward To Departmnet</h4>
+
+            <a asp-controller="InwardMaster" asp-action="AddInward"
+               class="btn btn-light btn-sm mt-2 mt-md-0">
+                <i class="bi bi-plus-lg"></i> Add Inward Document
+            </a>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="tblData" class="table table-bordered table-striped table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>SlNo</th>
+                            <th>InwardNo</th>
+                            <th>Received From</th>
+                            <th>Quantity</th>
+                            <th>Subject</th>
+                            <th>Priority</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int slno = 1;
+                        }
+                        @foreach(var item in Model.InwardMasterList)
+                        {
+                            <tr>
+                                <td>@slno</td>
+                                <td>@item.InwardNo</td>
+                                <td>@item.ReceivedFrom</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.Subject</td>
+                                <td>@item.Priority</td>
+                                <td>
+                                    <a class="btn btn-primary btn-sm forward-btn"
+                                       data-bs-toggle="modal"
+                                       data-bs-target="#forwardModal"
+                                       data-inwardid="@item.InwardID"
+                                       data-inwardNo="@item.InwardNo">
+                                        <i class="bi bi-arrow-right-circle"></i>
+                                    </a>
+
+                                </td>
+                            </tr>
+                            slno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forward Modal -->
+<div class="modal fade" id="forwardModal" tabindex="-1" aria-labelledby="forwardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="forwardModalLabel">Forward Inward</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="forwardForm" method="post" asp-action="ForwardToDepartment">
+                <input type="hidden" asp-for="ForwardDepartment.InwardNo" id="InwardNo" />
+                <input type="hidden" asp-for="ForwardDepartment.InwardID" id="InwardID" />
+                <div class="modal-body">
+                  @*   <input type="hidden" id="InwardNo" name="InwardNo" /> *@
+
+                    <div class="mb-3">
+                        <label>Department</label>
+                        <select id="DepartmentID" class="form-select"
+                                asp-for="ForwardDepartment.DepartmentID"
+                                asp-items="Model.DepartmentList">
+                            <option value="" >-- Select Department --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Member</label>
+                        <select id="MemberID" class="form-select"
+                                asp-for="ForwardDepartment.MemberID">
+                            <option value="">-- Select Member --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Remarks</label>
+                        <input type="text" asp-for=ForwardDepartment.Remarks class="form-control"  required />
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success">Save</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $("#DepartmentID").change(function () {
+        var deptId = $(this).val();
+
+        $("#MemberID").empty();
+        $("#MemberID").append('<option value="">-- Select Member --</option>');
+
+   
+        if (deptId) {
+            $.ajax({
+                url: '/Admin/InwardMaster/GetMembersByDept',
+                type: 'GET',
+                data: { departmentId: deptId },
+                success: function (result) {
+                    // result = JSON list
+                    $.each(result, function (i, item) {
+                        $("#MemberID").append(
+                            '<option value="' + item.value + '">' + item.text + '</option>'
+                        );
+                    });
+                }
+            });
+        }
+    });
+</script>
+
+
+<script>
+    $(document).on("click", ".forward-btn", function () {
+
+        var inwardId = $(this).data("inwardid");
+        var inwardNo = $(this).data("inwardno");
+
+        // fill modal hidden fields
+        $("#InwardID").val(inwardId);
+        $("#InwardNo").val(inwardNo);
+
+    });
+</script>

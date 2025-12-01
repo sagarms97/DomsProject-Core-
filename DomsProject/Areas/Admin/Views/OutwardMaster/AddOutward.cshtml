@@ -1,0 +1,123 @@
+﻿@model OutwardMasterVM
+
+<div class="container mt-4">
+    <form asp-action="AddOutward" method="post" enctype="multipart/form-data">
+        <input asp-for="OutwardMaster.OutwardID" hidden />
+        <input asp-for="OutwardMaster.FilePath" hidden />
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0 text-center">
+                    @(Model.OutwardMaster.OutwardID != 0 ? "Update Outward Document" : "Add New Outward Document")
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row">
+
+                    <!-- LEFT SIDE -->
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-secondary mb-3">Basic Information</h6>
+
+                        <div class="mb-3">
+                            <label class="form-label">Outward Number</label>
+                            <input asp-for="OutwardMaster.OutwardNo" class="form-control form-control-sm" required />
+                            <span asp-validation-for="OutwardMaster.OutwardNo" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Outward Date</label>
+                            <input asp-for="OutwardMaster.OutwardDate" type="date" class="form-control form-control-sm" />
+                            <span asp-validation-for="OutwardMaster.OutwardDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Recipient Name</label>
+                            <input asp-for="OutwardMaster.RecipientName" class="form-control form-control-sm" />
+                            <span asp-validation-for="OutwardMaster.RecipientName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Department</label>
+                            <select asp-for="OutwardMaster.DepartmentID" asp-items="@Model.DepartmentList" required 
+                                    class="form-select form-select-sm">
+                                <option disabled selected>-- Select Department --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE -->
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-secondary mb-3">Document Details</h6>
+
+                        <div class="mb-3">
+                            <label class="form-label">Academic Year</label>
+                            <select asp-for="OutwardMaster.AcademicYear" asp-items="@Model.YearList"
+                                    class="form-select form-select-sm">
+                                <option disabled selected>-- Select Academic Year --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select asp-for="OutwardMaster.Status" class="form-select form-select-sm">
+                                <option disabled selected>-- Select Status --</option>
+                                <option>Active</option>
+                                <option>InActive</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Upload Document</label>
+                            <input type="file" name="file" class="form-control form-control-sm" />
+                            <small class="text-muted">Allowed: PDF, DOC, JPG, PNG</small>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-md-12 col-12">
+                        <h6 class="fw-bold text-secondary mb-3">Content Details</h6>
+
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input asp-for="OutwardMaster.Subject" class="form-control form-control-sm" />
+                            <span asp-validation-for="OutwardMaster.Subject" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Remarks</label>
+                            <textarea asp-for="OutwardMaster.Remarks" class="form-control form-control-sm"></textarea>
+                            <span asp-validation-for="OutwardMaster.Remarks" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card-footer text-center bg-light">
+                <div class="row justify-content-center">
+
+                    <div class="col-4 col-md-2">
+                        @if (Model.OutwardMaster.OutwardID == 0)
+                        {
+                            <button type="submit" class="btn btn-primary btn-sm w-100">Save</button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-primary btn-sm w-100">Update</button>
+                        }
+                    </div>
+
+                    <div class="col-4 col-md-2">
+                        <a asp-action="MemberList" class="btn btn-secondary btn-sm w-100">Back</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
